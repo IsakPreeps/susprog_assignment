@@ -36,6 +36,8 @@ change the text afterwards: chapter 11 compares with it, and the commit shows wh
 How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
 Which helped you, which got in your way, and which would you keep in your next project?
 -->
+- uv, poe and ruff are all new concepts to me. We have previously written tests and used markdown files to create tables etc.
+- These tools are a lot to undersantd, but will most certainly be of help, as I've already had ruff fix an issue.
 
 ### What I did
 
