@@ -1,4 +1,11 @@
 """The rules of Pig, without any user interface."""
+# What to test:
+# - A new game: who starts, the scores, the goal
+# - A roll from 2 to 6 adds to the turn total. A 1 loses it and ends the turn
+# - Holding adds the turn total to the score and ends the turn.
+# The turn goes round to the first player again
+# -  Reaching the goal winds, and then nothing more can be done
+# - The games that cannot be created
 
 from dice.dice import Die
 
