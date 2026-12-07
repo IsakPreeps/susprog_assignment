@@ -38,21 +38,31 @@ def test_the_goal_is_100_when_none_is_given():
     assert game.goal == 100
 
 
-def test_a_roll_adds_to_the_turn_total(game):
-    game.die = FakeDie(5)
+@pytest.mark.parametrize("value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, value):
+    game.die = FakeDie(value)
 
     game.roll()
 
-    assert game.turn_total == 5
+    assert game.turn_total == value
 
 
-def test_rolls_add_up_during_a_turn(game):
-    game.die = FakeDie(5, 4)
+@pytest.mark.parametrize(
+    ("rolls", "turn_total"),
+    [
+        ([4], 4),
+        ([5, 3], 8),
+        ([6, 6, 6], 18),
+        ([2, 2, 2, 2, 2, 2], 12),  # many small rolls
+    ],
+)
+def test_rolls_add_up_to_the_turn_total(game, rolls, turn_total):
+    game.die = FakeDie(*rolls)
 
-    game.roll()
-    game.roll()
+    for _ in rolls:
+        game.roll()
 
-    assert game.turn_total == 9
+    assert game.turn_total == turn_total
 
 
 def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
@@ -79,3 +89,60 @@ def test_a_hold_without_any_roll_passes_the_turn(game):
     game.hold()
 
     assert game.player == "Bo"
+
+
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    players = [f"Player {n}" for n in range(1, count + 1)]
+    game = PigGame(players)
+
+    for _ in range(count):
+        game.hold()
+
+    assert game.player == "Player 1"
+
+
+def test_pig_needs_at_least_two_players():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame(["Ada"])
+
+
+def test_pig_needs_at_least_two_players_also_with_none():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
+
+
+def test_the_players_need_different_names():
+    with pytest.raises(ValueError, match="the players need different names"):
+        PigGame(["Ada", "Ada"])
+
+
+def test_the_goal_must_be_at_least_1():
+    with pytest.raises(ValueError, match="the goal must be at least 1"):
+        PigGame(["Ada", "Bo"], 0)
+
+
+def test_a_goal_of_1_is_allowed():
+    game = PigGame(["Ada", "Bo"], 1)
+
+    assert game.goal == 1
+
+
+def test_no_roll_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
+
+
+def test_no_hold_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.hold()
