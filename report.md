@@ -50,11 +50,17 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
-
+In this exercise I wrote tests to cover the entire Pig game. I read the rules for the game and wrote tests to make sure the code followed the rules with commits regularly made to track the process. When finished, the whole file had 100% coverage, done in commit: [dd3bf28](https://github.com/IsakPreeps/susprog_assignment/commit/dd3bf2853e0c076f4ff0261a2c30fa2ca6aae98b). However even with 100% coverage, a bug still existed in the code that had to be corrected.
 ### An open question
+ __What does 100 % coverage tell you, and what does it not? Is a low coverage more or less informative than a high?__
+
+My answer as of right now is that 100% coverage tells you that all areas of the code have been tested, but only in the way you have specified. It's important to consider edge cases, and subtle bugs can still slip through.
+
 
 ### What I think now
+This is familiar as we have in previous projects made use of unit tests. This exercise has also made it more clear on how useful tests are. Especially when  it comes to future refactoring or modification of a program. Seeing that a 100% covered file still had the possibility to have bugs showed the importance of writing good tests.
 
+The 100% coverage tells you that all the lines have been tested, not that bugs cannot still exist inside the code. 
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
