@@ -55,4 +55,4 @@ def test_rolls_at_19_and_holds_at_25(game):
 def test_hold_limit_is_20_by_default(game):
     strategy = HoldAt()
 
-    assert game.self_limit == 20
+    assert strategy.limit == 20
