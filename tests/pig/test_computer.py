@@ -66,7 +66,7 @@ def test_hold_limit_can_be_assigned(game):
 
 def test_wants_to_hold_below_limit_if_holding_wins(game):
     strategy = HoldAt(100)
-    game.current_score = 95
+    game.scores["Ada"] = 95
     game.turn_total = 5
 
     assert not strategy.wants_to_roll(game)
