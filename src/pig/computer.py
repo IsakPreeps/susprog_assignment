@@ -20,4 +20,7 @@ class HoldAt:
 
 
 def play_turn(game, strategy):
-    raise NotImplementedError
+    while strategy.wants_to_roll(game):
+        game.turn_total += game.roll()
+    game.scores["Ada"] += game.turn_total
+    game._next_player()
