@@ -96,3 +96,11 @@ def test_stops_at_a_one(game, fake_die):
 
     assert game.scores["Ada"] == 0
     assert game.player == "Bo"
+
+
+def test_returns_rolled_values(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    values = play_turn(game, HoldAt(20))
+
+    assert values == [6, 6, 6, 4]
