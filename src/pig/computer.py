@@ -21,6 +21,11 @@ class HoldAt:
 
 def play_turn(game, strategy):
     while strategy.wants_to_roll(game):
-        game.turn_total += game.roll()
+        roll = game.die.roll()
+        if roll == 1:
+            game.turn_total = 0
+            break
+        game.turn_total += roll
+
     game.scores["Ada"] += game.turn_total
     game._next_player()
