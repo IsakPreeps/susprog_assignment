@@ -17,3 +17,7 @@ class HoldAt:
 
     def holding_wins(self, game):
         return game.scores[game.player] + game.turn_total >= game.goal
+
+
+def play_turn(game, strategy):
+    raise NotImplementedError
