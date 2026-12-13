@@ -1,4 +1,8 @@
-"""Computer players for Pig."""
+"""Computer players for Pig.
+The computer has a limit for which it will keep rolling until at least one of two
+conditions are met. Either the turn total has reached the set limit, or holding will
+win the game.
+"""
 
 
 class HoldAt:
