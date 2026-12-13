@@ -65,11 +65,28 @@ The 100% coverage tells you that all the lines have been tested, not that bugs c
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
+Where did the tests decide the design: the names, the parameters, the split into HoldAt and play_turn?
+
+- The names of the tests explain the behaviour that is expected from the game. The dice, limits and player names are there to be able to simulate the game and see that it behaved as intended
+
+Was any step too big, so that you were red for long? What did you do?
+
+- I do not think any one step was too big, however there were some tests that were fast and easy, where as some took a longer time to make pass
+
+How did it feel to write the test first, compared with 04, where the code came first?
+
+- It was a change, and sometimes felt counterintuitive. I do see how it stops one from overengineering a program and implementing features that will never be used.
+
 ### What I did
+For this exercise I got to try out TDD (Test Driven Development). Compared to how I've previously written tests, this was a change. It sometimes felt wrong to make tests pass with code that felt like "cheating". Tests came first, explaining what was to be expected behaviour. After the test fails, you implement the least amount of code to have the test pass. In the beginning the implementations to make the tests pass feel very wrong, but as the tests pile up and I refactored, it got a lot better.
 
+I also tried out xfail to have the test fail be expected behaviour, like here: [5dfe255](https://github.com/IsakPreeps/susprog_assignment/commit/5dfe25507fae4e1e800807faefdd57767bbb80e8). However, during the majority of the workflow I left out the Xfail. The reason for this is because I felt the xfail left out a lot of good information to see what asserts I was getting, and pinpoint why some of the tests did not pass when I was expecting them too. Only after finishing did I realize that xfail might've been more important to the exercise than I first realized. The commits have good messages with Red and Green like this one [89ec2ec](https://github.com/IsakPreeps/susprog_assignment/commit/89ec2ec5c94660bc578745d639624c7fbe61f473), but Xfail is left out in them.
 ### An open question
-
+At what scale is TDD a reasonable strategy to use? Simple games like the PigGame only have a few tests. But what about larger software with thousands of tests?
 ### What I think now
+Initially the strategy TDD felt weird as code you write after the first few steps seem to make zero sense, and some times it felt useless because you kept rewriting your code over and over again as you got more tests to write and features to implement. 
+
+With the finished exercise I do see the reason as to why TDD might be used. As long as the tests cover everything that is needed, the code does not do more than it needs to and it has no unnecessary features. It only does exactly what it should.
 
 ## 5 Code that is hard to test
 
