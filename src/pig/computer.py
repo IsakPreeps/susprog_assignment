@@ -30,5 +30,7 @@ def play_turn(game, strategy):
         game.turn_total += roll
 
     game.scores["Ada"] += game.turn_total
+    if game.scores["Ada"] >= game.goal:
+        game.winner = "Ada"
     game._next_player()
     return values
