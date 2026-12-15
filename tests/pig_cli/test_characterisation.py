@@ -22,3 +22,21 @@ def run(monkeypatch, capsys):
         return capsys.readouterr().out
 
     return run_game
+
+
+def test_you_roll_and_hold_then_the_computer_rolls_to_its_limit(run):
+    output = run(["r", "r", "h"], [4, 5, 6, 6, 6, 4])
+
+    assert output == (
+        "Pig: the first to 100 wins. A 1 loses your turn total.\n"
+        "Your turn total is 0. Roll or hold? [r/h] You rolled a 4.\n"
+        "Your turn total is 4. Roll or hold? [r/h] You rolled a 5.\n"
+        "Your turn total is 9. Roll or hold? [r/h] You hold. Your score is 9.\n"
+        "The computer rolled a 6.\n"
+        "The computer rolled a 6.\n"
+        "The computer rolled a 6.\n"
+        "The computer rolled a 4.\n"
+        "The computer holds. Its score is 22.\n"
+        "You have 9, the computer 22.\n"
+        "Your turn total is 0. Roll or hold? [r/h] "
+    )
