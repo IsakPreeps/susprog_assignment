@@ -1,6 +1,13 @@
 """Pig in the terminal, you against the computer.
 
 Written the quick way: it works, it has no tests, and it is hard to test.
+
+What makes it hard to test:
+#The functions have no parameters. Therefore seams are not possible
+#The functions have input and print. It waits for a keyboard and prints go to the caller
+#The dice cannot be manipulated, the dice is new for each function call
+#There are no returns, therefore no way to verify the output
+#Sleeps will make tests slow
 """
 
 import random
