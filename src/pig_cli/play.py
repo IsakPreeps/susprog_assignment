@@ -19,7 +19,11 @@ COMPUTER_HOLDS_AT = 20
 scores = {"you": 0, "computer": 0}
 
 
-def human_turn():
+def roll_die():
+    return random.randint(1, 6)
+
+
+def human_turn(roll=roll_die):
     turn_total = 0
     while True:
         answer = input(f"Your turn total is {turn_total}. Roll or hold? [r/h] ")
@@ -27,7 +31,7 @@ def human_turn():
             scores["you"] += turn_total
             print(f"You hold. Your score is {scores['you']}.")
             return
-        value = random.randint(1, 6)
+        value = roll()
         if value == 1:
             print("You rolled a 1 and lose your turn total.")
             return
@@ -35,11 +39,11 @@ def human_turn():
         print(f"You rolled a {value}.")
 
 
-def computer_turn():
+def computer_turn(roll=roll_die, pause=0.5):
     turn_total = 0
     while computer_wants_to_roll(scores["computer"], turn_total):
-        time.sleep(0.5)  # so that you can follow what the computer does
-        value = random.randint(1, 6)
+        time.sleep(pause)  # so that you can follow what the computer does
+        value = roll()
         if value == 1:
             print("The computer rolled a 1 and loses its turn total.")
             return
