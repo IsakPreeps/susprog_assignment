@@ -1,6 +1,7 @@
 """The receipt of Pizzeria Pomodoro.
 
 It works, and it has tests. It was also written in a hurry, the night before the opening.
+Order is a list of (pizza, size, extras)
 """
 # Mysterious names, r, t, o, p, e, x, t, d, n, s
 # Magic numbers, 25, 10, 28?, 0.1, 300, 49, 36 Most magic numbers are in reciept
@@ -16,7 +17,6 @@ def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     reciept = []
     total = 0
-    # order is a list of (pizza, size, extras)
     for pizza_order in order:
         pizza = pizza_order[0]
         size = pizza_order[1]
@@ -38,7 +38,7 @@ def receipt(order, student, delivery):
         total = total + cost + extra_cost
     reciept.append("-" * 36)
     reciept.append(reciept_formatter("Subtotal", total))
-    # 10 % off for students and seniors
+    # 10 % off for students
     if student and total > 0:
         discount = total * 0.1
         reciept.append(reciept_formatter("Student discount", -discount))
@@ -71,7 +71,6 @@ def pizza_price(pizza, size):
         price = price * 0.8
     elif size == "family":
         price = price * 2
-    # x = x * 1.25 for the big one, if we get bigger boxes
     return price
 
 
