@@ -56,18 +56,18 @@ def receipt(order, student, delivery):
 def price(pizza, size):
     """Return the price of a pizza."""
     if pizza == "margherita":
-        x = 85
+        price = 85
     elif pizza == "vesuvio" or pizza == "funghi":
-        x = 95
+        price = 95
     elif pizza == "capricciosa":
-        x = 105
+        price = 105
     elif pizza == "quattro stagioni":
-        x = 115
+        price = 115
     else:
         raise ValueError("No such pizza: " + pizza)
     if size == "small":
-        x = x * 0.8
+        price = price * 0.8
     elif size == "family":
-        x = x * 2
+        price = price * 2
     # x = x * 1.25 for the big one, if we get bigger boxes
-    return x
+    return price
