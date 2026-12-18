@@ -12,6 +12,9 @@ Order is a list of (pizza, size, extras)
 # Repeated coditionals. Price is a menu in disguise.
 # Reciept does too much. Should be formatting the reciept but is processing the order
 
+DELIVERY_FEE = 49
+FREE_DELIVERY_FROM = 300
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -44,10 +47,10 @@ def receipt(order, student, delivery):
         reciept.append(reciept_formatter("Student discount", -discount))
         total = total - discount
     if delivery:
-        if total >= 300:
+        if total >= FREE_DELIVERY_FROM:
             reciept.append(reciept_formatter("Delivery", 0))
         else:
-            reciept.append(reciept_formatter("Delivery", 49))
+            reciept.append(reciept_formatter("Delivery", DELIVERY_FEE))
             total = total + 49
     reciept.append("=" * 36)
     reciept.append(reciept_formatter("Total", total))
