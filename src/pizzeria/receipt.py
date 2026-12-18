@@ -22,7 +22,7 @@ def receipt(order, student, delivery):
         size = pizza_order[1]
         extras = pizza_order[2]
 
-        cost = price(pizza, size)
+        cost = pizza_price(pizza, size)
         extra_cost = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
@@ -55,7 +55,7 @@ def receipt(order, student, delivery):
     return "\n".join(reciept)
 
 
-def price(pizza, size):
+def pizza_price(pizza, size):
     """Return the price of a pizza."""
     if pizza == "margherita":
         price = 85
