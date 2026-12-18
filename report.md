@@ -95,12 +95,22 @@ Code that was not written to be tested: what made it hard (input, output, random
 characterisation tests, seams, test doubles and monkeypatch.
 -->
 
+- Which of the things that made the code hard to test was the hardest to get around, and which seam solved it?
+
+What things made the code hardest to test was when the functions required user input and results were printed to the screen. The seams that solved it were the say/ask instead of input/print. It's something I would've not thought out myself, but I can see now how useful seams are.
+- Which characterisation tests would you keep now that the unit tests exist, and which would you delete? Why?
+
+I would keep my characterisation tests, as they test the behaviour of the program, and that the functions work together the same if I were to change/refactor anything.
+- When is monkeypatch the right tool, and when is it a sign that the code should change?
+
+From what I've read and learned in the assignment, monkeypatch is good when you are not changing the code yet, and a good tool to get started. However when you start needing a lot of patches for it to work, it's a sign to start using seams.
+
 ### What I did
-
+In this exercise I got to write tests for a program that is not designed well for testing. I tried out monkeypatch and seams. I found learning seams and how to make code easy to test interesting. The finished product is code that is easy to test, when it in the beginning requried user input and prints to the screen to verify that the program worked as intended. Tests should work by themselves, not needing any user input. Therefore introducing seams to replace e.g input with a predefined list takes user input out of the equation.
 ### An open question
-
+When is monkeypatching enough to test code, and when should you start considering introducing seams?"
 ### What I think now
-
+I found this exercise interesting as seams are not something I've worked with previously, and I see how useful it is for testing. I believe that this exercise is, among the ones I've completed yet, the one I've learned most on regarding testing. It's more obvious for me now how to write my code so that it is easy to test.
 ## 6 Clean code
 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
