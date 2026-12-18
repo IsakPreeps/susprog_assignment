@@ -18,21 +18,22 @@ def receipt(order, student, delivery):
     total = 0
     # order is a list of (pizza, size, extras)
     for pizza_order in order:
-        cost = price(pizza_order[0], pizza_order[1])
+        pizza = pizza_order[0]
+        size = pizza_order[1]
+        extras = pizza_order[2]
+
+        cost = price(pizza, size)
         extra_cost = 0
-        for extra in pizza_order[2]:
+        for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
                 extra_cost += 25
             else:
                 extra_cost += 10
-        if pizza_order[1] == "family":
+        if size == "family":
             extra_cost = extra_cost * 2
-        reciept.append(
-            (pizza_order[1].capitalize() + " " + pizza_order[0]).ljust(28)
-            + f"{cost + extra_cost:8.2f}"
-        )
-        if len(pizza_order[2]) > 0:
-            reciept.append("  + " + ", ".join(pizza_order[2]))
+        reciept.append((size.capitalize() + " " + pizza).ljust(28) + f"{cost + extra_cost:8.2f}")
+        if len(extras) > 0:
+            reciept.append("  + " + ", ".join(extras))
         total = total + cost + extra_cost
     reciept.append("-" * 36)
     reciept.append("Subtotal".ljust(28) + f"{total:8.2f}")
