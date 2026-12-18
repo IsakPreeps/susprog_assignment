@@ -12,6 +12,7 @@ Order is a list of (pizza, size, extras)
 # Repeated coditionals. Price is a menu in disguise.
 # Reciept does too much. Should be formatting the reciept but is processing the order
 
+MENU = {"margherita": 85, "vesuvio": 95, "funghi": 95, "capricciosa": 105, "quattro stagioni": 115}
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 
@@ -60,20 +61,16 @@ def receipt(order, student, delivery):
 
 def pizza_price(pizza, size):
     """Return the price of a pizza."""
-    if pizza == "margherita":
-        price = 85
-    elif pizza == "vesuvio" or pizza == "funghi":
-        price = 95
-    elif pizza == "capricciosa":
-        price = 105
-    elif pizza == "quattro stagioni":
-        price = 115
-    else:
+
+    if pizza not in MENU:
         raise ValueError("No such pizza: " + pizza)
+
+    price = MENU[pizza]
+
     if size == "small":
-        price = price * 0.8
+        price *= 0.8
     elif size == "family":
-        price = price * 2
+        price *= 2
     return price
 
 
