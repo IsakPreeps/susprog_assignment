@@ -155,7 +155,7 @@ How can you know whether a refactoring has actually improved code quality when t
 ### What I think now
 I can see all the good information you can recieve from these measurements, and where to start looking when refactoring based on the measured numbers. If you have a function with a very high complexity score, you might want to start there. 
 
-I've also learned to have in mind the right goals when doing a refactor. Refactoring a code should be because you want clean, understandable code. Your goal should not be to get the best measurements possible, because that does not instantly mean ou have clean and maintainable code.
+I've also learned to have in mind the right goals when doing a refactor. Refactoring should be because you want clean, understandable code. Your goal should not be to get the best measurements possible, because that does not instantly mean ou have clean and maintainable code.
 ## 8 Teamwork in Assignment 2
 
 <!--
