@@ -41,11 +41,9 @@ def receipt(order, student, delivery):
         reciept.append(line("Student discount", -discount))
         total = total - discount
     if delivery:
-        if total >= FREE_DELIVERY_FROM:
-            reciept.append(line("Delivery", 0))
-        else:
-            reciept.append(line("Delivery", DELIVERY_FEE))
-            total = total + 49
+        amount = delivery_cost(total)
+        reciept.append(line("Delivery", amount))
+        total = total + amount
     reciept.append("=" * 36)
     reciept.append(line("Total", total))
     reciept.append(line("of which VAT", total - total / 1.12))
@@ -82,3 +80,9 @@ def extras_price(size, extras):
         extra_cost = extra_cost * 2
 
     return extra_cost
+
+
+def delivery_cost(total):
+    if total >= FREE_DELIVERY_FROM:
+        return 0
+    return DELIVERY_FEE
