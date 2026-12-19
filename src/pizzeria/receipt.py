@@ -21,21 +21,21 @@ STUDENT_DISCOUNT_RATE = 0.1
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     total = calculate_pizza_subtotal(order)
-    reciept = format_reciept_lines(order)
-    reciept.append("-" * 36)
-    reciept.append(line("Subtotal", total))
+    receipt = format_receipt_lines(order)
+    receipt.append("-" * 36)
+    receipt.append(line("Subtotal", total))
     discount = determine_student_discount(total, student)
     if discount > 0:
-        reciept.append(line("Student discount", -discount))
+        receipt.append(line("Student discount", -discount))
         total = total - discount
     if delivery:
         amount = delivery_cost(total)
-        reciept.append(line("Delivery", amount))
+        receipt.append(line("Delivery", amount))
         total = total + amount
-    reciept.append("=" * 36)
-    reciept.append(line("Total", total))
-    reciept.append(line("of which VAT", calculate_vat(total)))
-    return "\n".join(reciept)
+    receipt.append("=" * 36)
+    receipt.append(line("Total", total))
+    receipt.append(line("of which VAT", calculate_vat(total)))
+    return "\n".join(receipt)
 
 
 def pizza_price(pizza, size):
@@ -83,16 +83,16 @@ def calculate_pizza_subtotal(order):
     return total
 
 
-def format_reciept_lines(order):
-    reciept = []
+def format_receipt_lines(order):
+    receipt = []
     for pizza, size, extras in order:
         cost = calculate_pizza_order_price(pizza, size, extras)
 
-        reciept_line = size.capitalize() + " " + pizza
-        reciept.append(line(reciept_line, cost))
+        receipt_line = size.capitalize() + " " + pizza
+        receipt.append(line(receipt_line, cost))
         if extras:
-            reciept.append("  + " + ", ".join(extras))
-    return reciept
+            receipt.append("  + " + ", ".join(extras))
+    return receipt
 
 
 def calculate_vat(total):
