@@ -15,6 +15,7 @@ Order is a list of (pizza, size, extras)
 MENU = {"margherita": 85, "vesuvio": 95, "funghi": 95, "capricciosa": 105, "quattro stagioni": 115}
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
+STUDENT_DISCOUNT_RATE = 0.1
 
 
 def receipt(order, student, delivery):
@@ -25,7 +26,7 @@ def receipt(order, student, delivery):
     reciept.append(line("Subtotal", total))
     # 10 % off for students
     if student and total > 0:
-        discount = total * 0.1
+        discount = total * STUDENT_DISCOUNT_RATE
         reciept.append(line("Student discount", -discount))
         total = total - discount
     if delivery:
