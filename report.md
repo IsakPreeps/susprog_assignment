@@ -114,13 +114,28 @@ I found this exercise interesting as seams are not something I've worked with pr
 ## 6 Clean code
 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
+- Which refactoring made the biggest difference to how easy the code is to read? Which made the smallest?
+
+The biggest change was for me moving the logic for calculating the subtotal for each pizza with the extras. Having them in a seperate function made `reciept()` a lot shorter and easier to understand. The smallest change would probably be the function to calculate VAT. It's just a short calculation
+
+- Did a step ever go red? What had you missed, and did you undo or debug?
+
+Steps did go red a few times, but not because of anything major. It was mostly because of mismatched names or forgetting a parameter. I never had to undo a change.
+
+- Where did the tests not protect you, and how did you notice?
+
+Even though I was told to be able to write tests I never found a moment while refactoring where the tests did not protect me. On the contrary they helped me when I forgot something. Looking at the test told me what went wrong and I could fix it. 
 
 ### What I did
+I started out with a program that writes a reciept for a pizza order. It works and has tests, but was in need of refactoring as the code had a lot of code smells. I also learned the names of these code smells, and those I found were: mysterious names, magic numbers, primitive obsessions, duplicated code, repeated conditionals and reciept did too much. There were also unclear comments present. 
 
+Step by step I refactored the program to get rid of these code smells, and made use of the tests to make sure nothing went wrong during the process. One of the major issues was readability, the `reciept()` method was very cluttered. The refactor I did that I feel made most difference was [919a035](https://github.com/IsakPreeps/susprog_assignment/commit/919a03539bc70c67e7bda9fcf7086085a570ebd6). Here I moved the logic of calculating the cost of the pizzas out of `reciept()`. It made the function shorter and a lot easier to read. 
 ### An open question
+Some changes I did do get rid of code smells also got me thinking:
 
+Can code be clean even if it contains code smells?
 ### What I think now
-
+After this exercise I've had the opportunity to learn about code smells and try myself to remedy them by refactoring. I believe I know more of what mistakes I should avoid making but also where refactoring should stop, when more changes would only make the program harder to understand.
 ## 7 Metrics
 
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
