@@ -27,14 +27,7 @@ def receipt(order, student, delivery):
         extras = pizza_order[2]
 
         cost = pizza_price(pizza, size)
-        extra_cost = 0
-        for extra in extras:
-            if extra == "prosciutto" or extra == "bufala":
-                extra_cost += 25
-            else:
-                extra_cost += 10
-        if size == "family":
-            extra_cost = extra_cost * 2
+        extra_cost = extras_price(size, extras)
         reciept_line = size.capitalize() + " " + pizza
         reciept.append(line(reciept_line, cost + extra_cost))
         if len(extras) > 0:
@@ -76,3 +69,16 @@ def pizza_price(pizza, size):
 
 def line(text, cost):
     return text.ljust(28) + f"{cost:8.2f}"
+
+
+def extras_price(size, extras):
+    extra_cost = 0
+    for extra in extras:
+        if extra == "prosciutto" or extra == "bufala":
+            extra_cost += 25
+        else:
+            extra_cost += 10
+    if size == "family":
+        extra_cost = extra_cost * 2
+
+    return extra_cost
