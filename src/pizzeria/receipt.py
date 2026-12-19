@@ -19,20 +19,8 @@ FREE_DELIVERY_FROM = 300
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
-    reciept = []
-    total = 0
-    for pizza_order in order:
-        pizza = pizza_order[0]
-        size = pizza_order[1]
-        extras = pizza_order[2]
-
-        cost = pizza_price(pizza, size)
-        extra_cost = extras_price(size, extras)
-        reciept_line = size.capitalize() + " " + pizza
-        reciept.append(line(reciept_line, cost + extra_cost))
-        if len(extras) > 0:
-            reciept.append("  + " + ", ".join(extras))
-        total = total + cost + extra_cost
+    total = calculate_pizza_subtotal(order)
+    reciept = format_reciept_lines(order)
     reciept.append("-" * 36)
     reciept.append(line("Subtotal", total))
     # 10 % off for students
@@ -86,3 +74,22 @@ def delivery_cost(total):
     if total >= FREE_DELIVERY_FROM:
         return 0
     return DELIVERY_FEE
+
+
+def calculate_pizza_subtotal(order):
+    total = 0
+    for pizza, size, extras in order:
+        total += pizza_price(pizza, size) + extras_price(size, extras)
+    return total
+
+
+def format_reciept_lines(order):
+    reciept = []
+    for pizza, size, extras in order:
+        cost = pizza_price(pizza, size) + extras_price(size, extras)
+
+        reciept_line = size.capitalize() + " " + pizza
+        reciept.append(line(reciept_line, cost))
+        if extras:
+            reciept.append("  + " + ", ".join(extras))
+    return reciept
