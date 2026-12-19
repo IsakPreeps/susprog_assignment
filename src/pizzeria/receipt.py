@@ -34,7 +34,7 @@ def receipt(order, student, delivery):
         total = total + amount
     reciept.append("=" * 36)
     reciept.append(line("Total", total))
-    reciept.append(line("of which VAT", total - total / 1.12))
+    reciept.append(line("of which VAT", calculate_vat(total)))
     return "\n".join(reciept)
 
 
@@ -93,3 +93,7 @@ def format_reciept_lines(order):
         if extras:
             reciept.append("  + " + ", ".join(extras))
     return reciept
+
+
+def calculate_vat(total):
+    return total - total / 1.12
