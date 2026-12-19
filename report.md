@@ -106,9 +106,9 @@ I would keep my characterisation tests, as they test the behaviour of the progra
 From what I've read and learned in the assignment, monkeypatch is good when you are not changing the code yet, and a good tool to get started. However when you start needing a lot of patches for it to work, it's a sign to start using seams.
 
 ### What I did
-In this exercise I got to write tests for a program that is not designed well for testing. I tried out monkeypatch and seams. I found learning seams and how to make code easy to test interesting. The finished product is code that is easy to test, when it in the beginning requried user input and prints to the screen to verify that the program worked as intended. Tests should work by themselves, not needing any user input. Therefore introducing seams to replace e.g input with a predefined list takes user input out of the equation.
+In this exercise I got to write tests for a program that is not designed well for testing. I tried out monkeypatch and seams. I found learning seams and how to make code easy to test interesting. The finished product as seen in [bb47e90](https://github.com/IsakPreeps/susprog_assignment/commit/bb47e90fb6a08723d5b8a9286dfe7a0da8df1615) is code that is easy to test, when it in the beginning requried user input and prints to the screen to verify that the program worked as intended. Tests should work by themselves, not needing any user input. Therefore introducing seams to replace e.g input with a predefined list takes user input out of the equation.
 ### An open question
-When is monkeypatching enough to test code, and when should you start considering introducing seams?"
+When is monkeypatching enough to test code, and when should you start considering introducing seams?
 ### What I think now
 I found this exercise interesting as seams are not something I've worked with previously, and I see how useful it is for testing. I believe that this exercise is, among the ones I've completed yet, the one I've learned most on regarding testing. It's more obvious for me now how to write my code so that it is easy to test.
 ## 6 Clean code
