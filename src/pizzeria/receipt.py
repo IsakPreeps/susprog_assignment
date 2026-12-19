@@ -24,9 +24,8 @@ def receipt(order, student, delivery):
     reciept = format_reciept_lines(order)
     reciept.append("-" * 36)
     reciept.append(line("Subtotal", total))
-    # 10 % off for students
-    if student and total > 0:
-        discount = total * STUDENT_DISCOUNT_RATE
+    discount = determine_student_discount(total, student)
+    if discount > 0:
         reciept.append(line("Student discount", -discount))
         total = total - discount
     if delivery:
@@ -102,3 +101,9 @@ def calculate_vat(total):
 
 def calculate_pizza_order_price(pizza, size, extras):
     return pizza_price(pizza, size) + extras_price(size, extras)
+
+
+def determine_student_discount(total, student):
+    if student and total > 0:
+        return total * STUDENT_DISCOUNT_RATE
+    return 0
