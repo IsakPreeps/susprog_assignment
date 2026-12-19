@@ -80,14 +80,14 @@ def delivery_cost(total):
 def calculate_pizza_subtotal(order):
     total = 0
     for pizza, size, extras in order:
-        total += pizza_price(pizza, size) + extras_price(size, extras)
+        total += calculate_pizza_order_price(pizza, size, extras)
     return total
 
 
 def format_reciept_lines(order):
     reciept = []
     for pizza, size, extras in order:
-        cost = pizza_price(pizza, size) + extras_price(size, extras)
+        cost = calculate_pizza_order_price(pizza, size, extras)
 
         reciept_line = size.capitalize() + " " + pizza
         reciept.append(line(reciept_line, cost))
@@ -98,3 +98,7 @@ def format_reciept_lines(order):
 
 def calculate_vat(total):
     return total - total / 1.12
+
+
+def calculate_pizza_order_price(pizza, size, extras):
+    return pizza_price(pizza, size) + extras_price(size, extras)
