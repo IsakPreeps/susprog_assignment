@@ -139,13 +139,23 @@ After this exercise I've had the opportunity to learn about code smells and try 
 ## 7 Metrics
 
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
+- Which number surprised you most, and what explained it?
+ 
+ The maintainability index mostly, as the exercise said it usually goes down after a refactor. However, I came to realise the reason why mine went up was because of my notes at the top, which were commented out.
+- Which change in 07 made the code better without moving any number?
 
+Getting rid of mysterious names made the code a lot better, but as also seen in this exercise does not change any of the measures.
+- Would you trust a colleague who said "I refactored the code, and the maintainability index went up by 10"? What would you ask?
+
+Not instantly, I would ask how they managed to improve the index that much. The colleague could have added a bunch of comments which doesn't really make any bigger difference. 
 ### What I did
-
+In this exercise I got to compare the measurements of the previous exercise before and after my refactor. I got to see what measurements improved and which might have become worse. This exercise also showed me that the numbers do not tell the whole story, as chasing good measurements can result in misleading numbers if the code is not refactored with the right goals in mind.
 ### An open question
-
+How can you know whether a refactoring has actually improved code quality when the metrics don't necessarily reflect the changes?
 ### What I think now
+I can see all the good information you can recieve from these measurements, and where to start looking when refactoring based on the measured numbers. If you have a function with a very high complexity score, you might want to start there. 
 
+I've also learned to have in mind the right goals when doing a refactor. Refactoring a code should be because you want clean, understandable code. Your goal should not be to get the best measurements possible, because that does not instantly mean ou have clean and maintainable code.
 ## 8 Teamwork in Assignment 2
 
 <!--
