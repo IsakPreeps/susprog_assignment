@@ -36,26 +36,26 @@ def receipt(order, student, delivery):
         if size == "family":
             extra_cost = extra_cost * 2
         reciept_line = size.capitalize() + " " + pizza
-        reciept.append(reciept_formatter(reciept_line, cost + extra_cost))
+        reciept.append(line(reciept_line, cost + extra_cost))
         if len(extras) > 0:
             reciept.append("  + " + ", ".join(extras))
         total = total + cost + extra_cost
     reciept.append("-" * 36)
-    reciept.append(reciept_formatter("Subtotal", total))
+    reciept.append(line("Subtotal", total))
     # 10 % off for students
     if student and total > 0:
         discount = total * 0.1
-        reciept.append(reciept_formatter("Student discount", -discount))
+        reciept.append(line("Student discount", -discount))
         total = total - discount
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            reciept.append(reciept_formatter("Delivery", 0))
+            reciept.append(line("Delivery", 0))
         else:
-            reciept.append(reciept_formatter("Delivery", DELIVERY_FEE))
+            reciept.append(line("Delivery", DELIVERY_FEE))
             total = total + 49
     reciept.append("=" * 36)
-    reciept.append(reciept_formatter("Total", total))
-    reciept.append(reciept_formatter("of which VAT", total - total / 1.12))
+    reciept.append(line("Total", total))
+    reciept.append(line("of which VAT", total - total / 1.12))
     return "\n".join(reciept)
 
 
@@ -74,5 +74,5 @@ def pizza_price(pizza, size):
     return price
 
 
-def reciept_formatter(text, cost):
+def line(text, cost):
     return text.ljust(28) + f"{cost:8.2f}"
